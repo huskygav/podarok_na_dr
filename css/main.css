@@ -1,0 +1,276 @@
+/* Кнопки потребностей */
+.need-btn {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    transition: background 0.5s, transform 0.2s;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 5px;
+}
+
+.need-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.need-btn:active {
+    transform: translateY(0);
+}
+
+/* Навигационная панель  */
+.nav-container {
+    max-width: 600px;
+    margin: 15px auto;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    backdrop-filter: blur(5px);
+}
+
+.footer-nav {
+    display: none; 
+}
+
+body {
+    padding-bottom: 20px; 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    transition: background-image 0.5s ease-in-out;
+}
+
+body.main-bg { background-image: url('../src/bg_main.png'); }
+body.shop-bg { background-image: url('../src/bg_shop.png'); }
+body.play-bg { background-image: url('../src/bg_play.png'); }
+body.eat-bg { background-image: url('../src/bg_eat.png'); }
+/*body.wc-bg { background-image: url('../src/bg_wc.jpg'); }*/
+body.sleep-bg { background-image: url('../src/bg_sleep.png'); }
+
+/* Контейнер персонажа */
+.konig-container {
+    display: inline-block;
+    position: relative; /* База для наложения слоев */
+    line-height: 0; /* Убирает лишние отступы снизу у img */
+    background: radial-gradient(circle, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+/* Унифицированный контейнер аксессуаров */
+.accessories-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* изображения аксессуаров */
+.accessory-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Приоритеты слоев */
+.layer-body { z-index: 21; }
+.layer-clothes { z-index: 22; }
+.layer-hat { z-index: 23; }
+.layer-glasses { z-index: 24; }
+.layer-face { z-index: 25; }
+
+/* Магазин */
+.shop-item {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    border: 1px solid #eee;
+}
+
+.shop-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Шкаф и аксессуары */
+.wardrobe-trigger {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.wardrobe-trigger:hover {
+    transform: scale(1.2) rotate(-5deg);
+}
+
+.accessory-item {
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.accessory-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Мини-игры */
+.game-area {
+    border-radius: 20px;
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+}
+
+
+
+/* Гонки */
+.wheel {
+    animation: rotateWheel 0.5s linear infinite;
+    animation-play-state: paused;
+}
+
+@keyframes rotateWheel {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.clouds {
+    background: url('https://www.transparenttextures.com/patterns/cloudy-day.png');
+    opacity: 0.3;
+}
+
+#car-body {
+    border: 2px solid #900;
+    box-shadow: inset 0 5px 15px rgba(255,255,255,0.3);
+}
+
+/* Анимации */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+
+@keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(50px, -100px) rotate(20deg); opacity: 0; }
+}
+
+.heart-effect {
+    position: absolute;
+    pointer-events: none;
+    font-size: 2rem;
+    animation: floatUp 1s ease-out forwards;
+    z-index: 100;
+}
+
+.z-effect {
+    position: absolute;
+    pointer-events: none;
+    font-size: 1.5rem;
+    color: #aaa;
+    animation: drift 3s ease-in-out infinite;
+    z-index: 100;
+}
+
+.wardrobe-trigger {
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.konig-container img {
+    animation: pulse 3s infinite ease-in-out;
+}
+
+/* гача */
+.gacha-item {
+    animation: gacha-appear 0.5s forwards;
+}
+
+.gacha-item.rarity-4 {
+    animation: gacha-appear-4 0.7s forwards;
+}
+
+.gacha-item.rarity-5 {
+    animation: gacha-appear-5 1s forwards;
+    box-shadow: 0 0 20px 10px #ffd700;
+}
+
+@keyframes gacha-appear {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gacha-appear-4 {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gacha-appear-5 {
+    0% { opacity: 0; transform: scale(0.5) rotate(-15deg); }
+    50% { transform: scale(1.3) rotate(15deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.gacha-stars-container {
+    font-size: 2rem;
+    animation: stars-appear 1s forwards;
+}
+
+@keyframes stars-appear {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* Стеллаж */
+.shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    background-color: #925d37;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.shelf-slot {
+    width: 100px;
+    height: 100px;
+    background-color: #9e5a3a;
+    border: 2px solid #ce8048;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shelf-slot img {
+    max-width: 100%;
+    max-height: 100%;
+}

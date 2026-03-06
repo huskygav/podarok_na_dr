@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Играть</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-light text-center play-bg">
+
+    <div class="container mt-5">
+        <div id="game-menu">
+            <h2 class="mb-4">Мини-игры</h2>
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="card h-100 shadow-sm p-3 text-center" onclick="startGame('clicker')" style="cursor: pointer;">
+                        <div class="display-4 mb-2">1. </div>
+                        <h4>Кликер</h4>
+                        <p class="text-muted small">Просто тискай кликай Кенига</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card h-100 shadow-sm p-3 text-center" onclick="startGame('catcher')" style="cursor: pointer;">
+                        <div class="display-4 mb-2">2. </div>
+                        <h4>Кениг за эсминцем</h4>
+                        <p class="text-muted small">Щас к автоматонам улетит быстрее лови</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card h-100 shadow-sm p-3 text-center" onclick="startGame('racing')" style="cursor: pointer;">
+                        <div class="display-4 mb-2">3. </div>
+                        <h4>Кениг в Мохаве</h4>
+                        <p class="text-muted small">Кениг катается по мохаве на машинке, перевернулся - конец ИГРЫ!</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card h-100 shadow-sm p-3 text-center" onclick="startGame('casino')" style="cursor: pointer;">
+                        <div class="display-4 mb-2">4.</div>
+                        <h4>Казино</h4>
+                        <p class="text-muted small">Испытай удачу!</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card h-100 shadow-sm p-3 text-center" onclick="startGame('gacha')" style="cursor: pointer;">
+                        <div class="display-4 mb-2">5.</div>
+                        <h4>Гача</h4>
+                        <p class="text-muted small">КРУТКИ КРУТИТЬ!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Игры -->
+        <div id="game-casino" class="d-none mt-4">
+            <h2 class="mb-4">Казино</h2>
+            <div class="game-area p-5 bg-dark text-white border-gold" style="border: 5px solid #ffd700;">
+                <div class="row mb-4">
+                    <div class="col-4"><div id="slot-1" class="display-1 bg-white text-dark rounded p-3">🍒</div></div>
+                    <div class="col-4"><div id="slot-2" class="display-1 bg-white text-dark rounded p-3">🍒</div></div>
+                    <div class="col-4"><div id="slot-3" class="display-1 bg-white text-dark rounded p-3">🍒</div></div>
+                </div>
+                <div class="mb-4">
+                    <h5>Ставка: <input type="number" id="casino-bet" value="10" class="form-control d-inline-block w-25 mx-2"> 💰</h5>
+                </div>
+                <button class="btn btn-warning btn-lg px-5 fw-bold" id="casino-spin">КРУТИТЬ!</button>
+            </div>
+            <button class="btn btn-secondary mt-3" onclick="backToMenu()">↩ Назад в меню</button>
+        </div>
+
+        <div id="game-clicker" class="d-none mt-4">
+            <h2 class="mb-4">Кликер</h2>
+            <div class="game-area mb-4 position-relative">
+                <div class="p-4">
+                    <p class="h5 mb-4">Просто тискай кликай Кенига</p>
+                    <div class="position-relative d-inline-block konig-container">
+                        <img src="src/konig.png" alt="Konig" class="img-fluid konig-target" style="max-height: 250px; cursor: pointer; transition: transform 0.1s;">
+                        <!-- контейнер аксессуаров -->
+                        <div class="accessories-container"></div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-secondary mb-3" onclick="backToMenu()">↩ Назад в меню</button>
+        </div>
+
+        <div id="game-catcher" class="d-none mt-4">
+            <h2 class="mb-4">Кениг за эсминцем</h2>
+            <div class="game-area mb-4 position-relative" style="height: 400px; overflow: hidden; background: #000 url('https://www.transparenttextures.com/patterns/stardust.png');">
+                <img src="src/konig.png" id="catcher-target" alt="Konig" class="position-absolute" style="max-height: 100px; cursor: pointer; transition: all 0.1s ease-out; z-index: 10;">
+            </div>
+            <button class="btn btn-secondary mb-3" onclick="backToMenu()">↩ Назад в меню</button>
+        </div>
+
+        <div id="game-racing" class="d-none mt-4">
+            <h2 class="mb-4">Кениг в Мохаве</h2>
+            <div id="racing-container" class="game-area mb-4 position-relative" style="height: 400px; overflow: hidden; background: #87CEEB;">
+                <div class="clouds position-absolute w-100 h-100"></div>
+                <canvas id="racing-canvas" width="800" height="400" class="w-100 h-100"></canvas>
+
+                <div id="car-wrapper" class="position-absolute" style="bottom: 80px; left: 100px; width: 120px; height: 60px; z-index: 20;">
+                    <div id="car-body" class="w-100 h-100 bg-danger rounded-3 position-relative">
+
+                        <div class="wheel position-absolute bg-dark rounded-circle" style="width: 30px; height: 30px; bottom: -15px; left: 10px;"></div>
+                        <div class="wheel position-absolute bg-dark rounded-circle" style="width: 30px; height: 30px; bottom: -15px; right: 10px;"></div>
+
+                        <div class="position-absolute" style="height: 80px; width: 80px; bottom: 20px; left: 20px; z-index: 5;">
+                            <img src="src/konig.png" id="konig-driver" style="height: 100%; width: 100%; object-fit: contain;">
+                            <div id="equipped-racing-container" class="accessories-container"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="position-absolute top-0 end-0 p-3 bg-white bg-opacity-75 rounded-start shadow-sm">
+                    <p class="mb-1 small"><b>D</b> - Ехать вправо</p>
+                    <p class="mb-0 small"><b>S</b> - Тормозить</p>
+                </div>
+                <div class="position-absolute top-0 start-0 p-3">
+                    <h4 class="mb-0">📏 <span id="distance-val">0</span> м</h4>
+                </div>
+            </div>
+            <button class="btn btn-secondary mb-3" onclick="backToMenu()">↩ Назад в меню</button>
+        </div>
+
+        <div id="game-gacha" class="d-none mt-4">
+            <h2 class="mb-4">Гача</h2>
+            <div class="game-area p-5 text-black border-gold" style="border: 5px solid #d5aaaa; min-height: 400px; background-color: #f7e8ed;">
+                <div id="gacha-animation-container" class="mb-4" style="height: 300px; display: flex; align-items: center; justify-content: center;">
+                    <!-- анимация -->
+                </div>
+                <button class="btn btn-warning btn-lg px-5 fw-bold" id="gacha-spin-1">Крутить 1 раз (10 💰)</button>
+                <button class="btn btn-primary btn-lg px-5 fw-bold" id="gacha-spin-10">Крутить 10 раз (100 💰)</button>
+                <button class="btn btn-secondary btn-sm mt-3 d-none" id="gacha-skip">Пропустить</button>
+            </div>
+            <button class="btn btn-secondary mt-3" onclick="backToMenu()">↩ Назад в меню</button>
+        </div>
+
+        <div class="modal fade" id="character-modal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="character-modal-title"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <img id="character-modal-image" src="" class="img-fluid mb-3">
+                        <p id="character-modal-description"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats bg-white p-3 rounded shadow-sm d-inline-block px-5 mt-3">
+            <h5 class="mb-0">💰 Монеты: <span id="score" class="money-count">0</span></h5>
+        </div>
+        <div class="nav-container mt-4">
+            <div class="row g-1 text-center">
+                <div class="col"><a href="shop.html" class="btn btn-primary w-100 need-btn">🛒 Магазин</a></div>
+                <div class="col"><a href="playing.html" id="play-btn" class="btn btn-success w-100 need-btn">🎮 Играть</a></div>
+                <div class="col"><a href="main.html" class="btn btn-info w-100 need-btn">🏠 Главная</a></div>
+                <div class="col"><a href="eating.html" id="eat-btn" class="btn btn-success w-100 need-btn">🍽️ Еда</a></div>
+                <div class="col"><a href="wc.html" id="wc-btn" class="btn btn-success w-100 need-btn">🚽 Туалет</a></div>
+                <div class="col"><a href="sleep.html" id="sleep-btn" class="btn btn-success w-100 need-btn">😴 Сон</a></div>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/playing.js"></script>
+</body>
+</html>

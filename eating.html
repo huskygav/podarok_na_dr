@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кушать</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-light text-center eat-bg">
+
+    <div class="container mt-5">
+        <h2 class="mb-4">Покорми Кенига</h2>
+        
+        <div class="konig-container mb-2 shadow-sm position-relative">
+            <img src="src/konig.png" alt="Konig" class="img-fluid" style="max-height: 350px;">
+            <!-- контейнер аксессуаров -->
+            <div class="accessories-container"></div>
+        </div>
+        <div class="nav-container mb-4">
+            <div class="row g-1 text-center">
+                <div class="col">
+                    <a href="shop.html" class="btn btn-primary w-100 need-btn">🛒 Магазин</a>
+                </div>
+                <div class="col">
+                    <a href="playing.html" id="play-btn" class="btn btn-success w-100 need-btn">🎮 Играть</a>
+                </div>
+                <div class="col">
+                    <a href="main.html" class="btn btn-info w-100 need-btn">🏠 Главная</a>
+                </div>
+                <div class="col">
+                    <a href="eating.html" id="eat-btn" class="btn btn-success w-100 need-btn">🍽️ Еда</a>
+                </div>
+                <div class="col">
+                    <a href="wc.html" id="wc-btn" class="btn btn-success w-100 need-btn">🚽 Туалет</a>
+                </div>
+                <div class="col">
+                    <a href="sleep.html" id="sleep-btn" class="btn btn-success w-100 need-btn">😴 Сон</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-storage p-4 bg-white border rounded-4 shadow-sm">
+            <h4 class="mb-4">Инвентарь:</h4>
+            <div id="inventory-list" class="d-flex justify-content-center gap-4 flex-wrap">
+                <!-- еда -->
+            </div>
+            <div id="empty-msg" class="text-muted mt-3 d-none">У вас пока нет еды. Купите её в магазине!</div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/eating.js"></script>
+</body>
+</html>
